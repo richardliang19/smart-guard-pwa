@@ -53,7 +53,13 @@ function onConnectError(error) {
 function processMessage(msg) {
   console.log('Received:', msg);
 
-  if (msg.startsWith('BATTERY:')) {
+  if (msg.startsWith('RSSI:')) {
+    // 格式："RSSI:-65"（ESP32 每秒回報一次連線 RSSI）
+    currentRSSI = parseInt(msg.split(':')[1], 10);
+    updateRSSI(currentRSSI);
+    checkRSSIAlarm(currentRSSI);
+
+  } else if (msg.startsWith('BATTERY:')) {
     // 格式："BATTERY:75:3.92"
     var parts = msg.split(':');
     batteryPercent = parseInt(parts[1], 10);
