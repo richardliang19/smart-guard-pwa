@@ -1,0 +1,18 @@
+{
+  "name": "Smart Guard",
+  "short_name": "SmartGuard",
+  "description": "ESP32 藍牙防盜警報系統",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F5",
+  "theme_color": "#1565C0",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

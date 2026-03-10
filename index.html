@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Smart Guard</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1565C0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Smart Guard">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+
+  <!-- Leaflet 地圖 CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <h1>🛡️ Smart Guard</h1>
+  </header>
+
+  <main>
+
+    <!-- ===== Card 1：連線狀態 ===== -->
+    <div class="card">
+      <div class="card-title">連線狀態</div>
+
+      <div class="status-row">
+        <span class="label">狀態</span>
+        <span id="lblStatus" class="status-text disconnected">等待連線</span>
+      </div>
+      <div class="status-row">
+        <span class="label">訊號</span>
+        <span id="lblRSSI" class="secondary-text">--</span>
+      </div>
+      <div class="status-row">
+        <span class="label">電池</span>
+        <span id="lblBattery" class="secondary-text">--</span>
+      </div>
+
+      <button id="btnConnect" class="btn btn-primary" onclick="handleConnectClick()">
+        🔗 自動連線
+      </button>
+    </div>
+
+    <!-- ===== Card 2：裝置狀態 ===== -->
+    <div class="card">
+      <div class="card-title">裝置狀態</div>
+
+      <div id="lblDeviceStatus" class="device-status-display">
+        <span class="device-icon">--</span>
+        <span class="device-text">未知</span>
+      </div>
+
+      <div class="alarm-row">
+        <span class="alarm-row-label">距離警報功能</span>
+        <label class="switch">
+          <input type="checkbox" id="switchAlarm" checked onchange="handleAlarmToggle(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="alarm-buttons">
+        <button class="btn btn-danger btn-sm" onclick="sendAlarm()">🔔 發送警報</button>
+        <button class="btn btn-secondary btn-sm" onclick="resetAlarm()">🔕 解除警報</button>
+      </div>
+    </div>
+
+    <!-- ===== Card 3：位置資訊 ===== -->
+    <div class="card">
+      <div class="card-title">位置資訊</div>
+
+      <div id="lblLocation" class="location-text">尚無位置資料</div>
+      <div id="lblLocationTime" class="time-text secondary-text">--</div>
+
+      <div id="map">
+        <div class="map-placeholder">連線後自動顯示位置</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary btn-sm" onclick="refreshLocation()">📍 更新位置</button>
+        <button class="btn btn-secondary btn-sm" onclick="openGoogleMaps()">🗺️ Google Maps</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== 警告對話框 ===== -->
+  <div id="alarmDialog" class="dialog-overlay hidden">
+    <div class="dialog">
+      <h3>⚠️ 距離警告</h3>
+      <p>裝置距離過遠，訊號持續偏弱！<br>要啟動警報嗎？</p>
+      <div class="dialog-buttons">
+        <button class="btn btn-danger" onclick="confirmAlarm()">🔔 發送警報</button>
+        <button class="btn btn-secondary" onclick="disableAlarm()">停用警報</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Scripts（順序重要）===== -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/location.js"></script>
+  <script src="js/ble.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
